@@ -1,0 +1,27 @@
+@model IEnumerable<SIGEV.Models.RegistroKilometraje>
+
+<h2>Registro de kilometraje</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Registrar kilometraje</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Vehículo</th>
+            <th>Fecha</th>
+            <th>Kilometraje actual</th>
+            <th>Kilometraje recorrido</th>
+            <th>Operador</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Vehiculo?.Patente</td>
+                <td>@item.Fecha.ToString("yyyy-MM-dd")</td>
+                <td>@item.KilometrajeActual</td>
+                <td>@item.KilometrajeRecorrido</td>
+                <td>@item.Operador</td>
+            </tr>
+        }
+    </tbody>
+</table>

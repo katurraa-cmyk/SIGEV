@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+@using SIGEV.Helpers
+@{
+    var usuario = Context.Session.GetUsuarioLogueado();
+}
+
+<h1>Dashboard - SIGEV</h1>
+<p>Bienvenido, <strong>@usuario?.Nombre</strong></p>
+<p>Rol: @(usuario?.IdRol == 1 ? "Administrador" : "Operador")</p>
+
+<div style="display: flex; gap: 1rem; margin: 2rem 0;">
+    <div style="background: #e0e7ff; padding: 1rem; border-radius: 8px; flex:1; text-align:center;">
+        <h3>Vehículos</h3>
+        <p style="font-size: 24px;">@ViewBag.TotalVehiculos</p>
+    </div>
+</div>
+
+<hr/>
+
+<h2>Menú Principal</h2>
+<ul>
+    <li><a href="/Vehiculo/Index">Gestionar Vehículos</a></li>
+    <li><a href="/Home/Index">Dashboard</a></li>
+    <li><a href="/Account/Logout">Cerrar Sesión</a></li>
+</ul>

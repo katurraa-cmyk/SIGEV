@@ -1,0 +1,38 @@
+@model IEnumerable<SIGEV.Models.Repuesto>
+
+<h2>Gestión de Repuestos</h2>
+
+<a href="/Repuesto/Create" class="btn">➕ Agregar repuesto</a>
+
+<style>
+    .btn { display: inline-block; background: #1a56db; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+</style>
+
+@if (!Model.Any())
+{
+    <p>No hay repuestos registrados.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Nombre</th><th>Descripción</th><th>Stock</th><th>Costo Unitario (CLP)</th><th>Proveedor</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+            <td>@r.Nombre</td>
+            <td>@r.Descripcion</td>
+            <td>@r.Stock</td>
+            <td>@("$ " + r.CostoUnitario.ToString("N0", new System.Globalization.CultureInfo("es-CL")))</td>
+            <td>@r.Proveedor</td>
+            <td><a href="/Repuesto/Edit/@r.IdRepuesto">✏️ Editar</a> | <a href="/Repuesto/Delete/@r.IdRepuesto" onclick="return confirm('¿Eliminar?')">🗑️ Eliminar</a></td>
+        </tr>
+            }
+            </tbody>
+    </table>
+}

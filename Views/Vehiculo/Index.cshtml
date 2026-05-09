@@ -1,0 +1,34 @@
+@model IEnumerable<SIGEV.Models.Vehiculo>
+
+<h2>Listado de Vehículos</h2>
+
+<a href="/Vehiculo/Create" class="btn">➕ Agregar vehículo</a>
+
+<style>
+    .btn { display: inline-block; background: #1a56db; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+</style>
+
+<table>
+    <thead>
+        <tr><th>Patente</th><th>Marca</th><th>Modelo</th><th>Tipo</th><th>Área</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Patente</td>
+                <td>@v.Marca</td>
+                <td>@v.Modelo</td>
+                <td>@v.Tipo</td>
+                <td>@v.AreaResponsable</td>
+                <td>
+                    <a href="/Vehiculo/Edit/@v.IdVehiculo">✏️ Editar</a> |
+                    <a href="/Vehiculo/Delete/@v.IdVehiculo" onclick="return confirm('¿Eliminar?')">🗑️ Eliminar</a>
+                 </td>
+            </tr>
+        }
+    </tbody>
+</table>

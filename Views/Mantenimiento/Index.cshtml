@@ -1,0 +1,70 @@
+@model IEnumerable<SIGEV.Models.Mantenimiento>
+
+<h2>Historial de Mantenimientos</h2>
+
+<a href="/Mantenimiento/Create" class="btn">➕ Registrar mantenimiento</a>
+
+<style>
+    .btn {
+        display: inline-block;
+        background: #1a56db;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+    }
+    .btn:hover {
+        background: #0e3f9e;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background: #f2f2f2;
+    }
+</style>
+
+@if (!Model.Any())
+{
+    <p>No hay mantenimientos registrados.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Vehículo</th>
+                <th>Fecha</th>
+                <th>Descripcion</th>
+                <th>Km al momento</th>
+                <th>Costo total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.Vehiculo?.Patente (@m.Vehiculo?.Marca)</td>
+                    <td>@m.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@m.Descripcion</td>
+                    <td>@(m.KilometrajeAlMomento?.ToString() ?? "N/A")</td>
+                    <td>@(m.CostoTotal?.ToString("C") ?? "N/A")</td>
+                    <td>
+                        <a href="/Mantenimiento/Edit/@m.IdMantenimiento">✏️ Editar</a> |
+                        <a href="/Mantenimiento/Details/@m.IdMantenimiento">📄 Detalles</a> |
+                        <a href="/Mantenimiento/Delete/@m.IdMantenimiento" onclick="return confirm('¿Eliminar este mantenimiento?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

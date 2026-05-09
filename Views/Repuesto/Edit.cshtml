@@ -1,0 +1,15 @@
+@model SIGEV.Models.Repuesto
+
+<h2>Editar Repuesto</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="IdRepuesto"/>
+    <div><label>Nombre:</label><br/><input asp-for="Nombre" required style="width:100%; padding:8px; margin-bottom:8px;"/></div>
+    <div><label>Descripción:</label><br/><textarea asp-for="Descripcion" style="width:100%; padding:8px; margin-bottom:8px;"></textarea></div>
+    <div><label>Stock:</label><br/><input asp-for="Stock" type="number" required style="width:100%; padding:8px; margin-bottom:8px;"/></div>
+    <div><label>Costo Unitario (CLP):</label><br/><input asp-for="CostoUnitario" type="number" step="0.01" required style="width:100%; padding:8px; margin-bottom:8px;"/></div>
+    <div><label>Proveedor:</label><br/><input asp-for="Proveedor" style="width:100%; padding:8px; margin-bottom:8px;"/></div>
+    <br/>
+    <button type="submit" style="background:#1a56db; color:white; border:none; padding:8px 16px; border-radius:4px;">Guardar cambios</button>
+    <a href="/Repuesto/Index">Cancelar</a>
+</form>

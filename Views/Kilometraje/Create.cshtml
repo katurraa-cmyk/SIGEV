@@ -1,0 +1,23 @@
+@model SIGEV.Models.RegistroKilometraje
+
+<h2>Registrar kilometraje</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Vehículo</label>
+        <select asp-for="IdVehiculo" class="form-select" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Vehiculos, "IdVehiculo", "Patente"))"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input asp-for="Fecha" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kilometraje actual</label>
+        <input asp-for="KilometrajeActual" type="number" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Operador</label>
+        <input asp-for="Operador" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,30 @@
+@model SIGEV.Models.Mantenimiento
+
+<h2>Editar Mantenimiento</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="IdMantenimiento"/>
+    <div>
+        <label>Vehículo:</label><br/>
+        <select asp-for="IdVehiculo" asp-items="@(new SelectList(ViewBag.Vehiculos, "IdVehiculo", "Patente"))" style="width:100%; padding:8px; margin-bottom:8px;"></select>
+    </div>
+    <div>
+        <label>Fecha:</label><br/>
+        <input asp-for="Fecha" type="date" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <div>
+        <label>Descripción:</label><br/>
+        <textarea asp-for="Descripcion" style="width:100%; padding:8px; margin-bottom:8px;"></textarea>
+    </div>
+    <div>
+        <label>Kilometraje al momento:</label><br/>
+        <input asp-for="KilometrajeAlMomento" type="number" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <div>
+        <label>Costo total:</label><br/>
+        <input asp-for="CostoTotal" type="number" step="0.01" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <br/>
+    <button type="submit" style="background:#1a56db; color:white; border:none; padding:8px 16px; border-radius:4px;">Guardar cambios</button>
+    <a href="/Mantenimiento/Index" style="margin-left:8px;">Cancelar</a>
+</form>

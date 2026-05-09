@@ -1,0 +1,33 @@
+@model IEnumerable<SIGEV.Models.Usuario>
+
+<h2>Gestión de Usuarios</h2>
+
+<a href="/Usuario/Create" class="btn">➕ Agregar usuario</a>
+
+<style>
+    .btn { display: inline-block; background: #1a56db; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+</style>
+
+<table>
+    <thead>
+        <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Nombre</td>
+                <td>@u.Email</td>
+                <td>@u.Rol?.NombreRol</td>
+                <td>@(u.Activo ? "Activo" : "Inactivo")</td>
+                <td>
+                    <a href="/Usuario/Edit/@u.IdUsuario">Editar</a> |
+                    <a href="/Usuario/Delete/@u.IdUsuario" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                 </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+@model SIGEV.Models.Usuario
+
+<h2>Editar usuario</h2>
+<form method="post">
+    <input asp-for="IdUsuario" type="hidden" />
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nueva contraseña</label>
+        <input name="contraseña" type="password" class="form-control" />
+        <div class="form-text">Dejar en blanco para mantener la contraseña actual.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select asp-for="IdRol" class="form-select" asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Roles, "IdRol", "NombreRol"))"></select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Activo" class="form-check-input" />
+        <label class="form-check-label">Activo</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,52 @@
+@model IEnumerable<SIGEV.Models.RegistroKilometraje>
+@{
+    ViewData["Title"] = "Kilometraje por Vehículo";
+}
+
+<h2>Kilometraje por Vehículo</h2>
+
+<form method="get" style="margin-bottom: 1rem;">
+    <label>Filtrar por vehículo:</label>
+    <select name="idVehiculo" style="padding: 5px; margin-left: 10px;">
+        <option value="">-- Todos los vehículos --</option>
+        @foreach (var v in ViewBag.Vehiculos)
+        {
+            <option value="@v.IdVehiculo">@v.Patente - @v.Marca @v.Modelo</option>
+        }
+    </select>
+    <button type="submit" style="padding: 5px 10px; margin-left: 10px;">Filtrar</button>
+</form>
+
+<style>
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+    .btn { display: inline-block; margin-top: 1rem; padding: 8px 16px; background: #1a56db; color: white; text-decoration: none; border-radius: 4px; }
+</style>
+
+@if (!Model.Any())
+{
+    <p>No hay registros de kilometraje.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Vehículo</th><th>Fecha</th><th>Km Actual</th><th>Km Recorrido</th><th>Operador</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Vehiculo?.Patente (@r.Vehiculo?.Marca)</td>
+                    <td>@r.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@r.KilometrajeActual</td>
+                    <td>@(r.KilometrajeRecorrido?.ToString() ?? "N/A")</td>
+                    <td>@r.Operador</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a href="/Reportes/Index" class="btn">← Volver a reportes</a>

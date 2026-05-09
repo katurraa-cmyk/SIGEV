@@ -1,0 +1,20 @@
+@model SIGEV.Models.Vehiculo
+
+<h2>Editar Vehículo</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="IdVehiculo"/>
+    <div><label>Patente:</label><br/><input asp-for="Patente" required/></div>
+    <div><label>N° Interno:</label><br/><input asp-for="NumeroInterno"/></div>
+    <div><label>Tipo:</label><br/>
+        <select asp-for="Tipo"><option>Pesado</option><option>Menor</option></select>
+    </div>
+    <div><label>Marca:</label><br/><input asp-for="Marca"/></div>
+    <div><label>Modelo:</label><br/><input asp-for="Modelo"/></div>
+    <div><label>Año:</label><br/><input asp-for="Año" type="number"/></div>
+    <div><label>Área responsable:</label><br/><input asp-for="AreaResponsable"/></div>
+    <div><label>Km inicial:</label><br/><input asp-for="KilometrajeInicial" type="number"/></div>
+    <br/>
+    <button type="submit">Guardar cambios</button>
+    <a href="/Vehiculo/Index">Cancelar</a>
+</form>

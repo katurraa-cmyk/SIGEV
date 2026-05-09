@@ -1,0 +1,47 @@
+# Build Folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.dotCover
+*.vscode/
+
+# ASP.NET files
+appsettings.Development.json
+Properties/launchSettings.json
+
+# Database files
+*.db
+*.sqlite
+
+# Visual Studio cache files
+.vs/
+
+# NuGet packages
+*.nupkg
+.nuget/
+
+# Rider files
+.idea/
+*.sln.iml
+
+# JetBrains Rider local history
+.localhistory/
+
+# Logs
+*.log
+
+# Generated files
+*.DS_Store
+*.class
+*.cache
+.BuildWebCompiler/
+
+# Publish output
+publish/
+
+# Node modules
+node_modules/

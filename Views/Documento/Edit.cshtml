@@ -1,0 +1,35 @@
+@model SIGEV.Models.Documento
+
+<h2>Editar Documento</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="IdDocumento"/>
+    
+    <div>
+        <label>Vehículo:</label><br/>
+        <select asp-for="IdVehiculo" asp-items="@(new SelectList(ViewBag.Vehiculos, "IdVehiculo", "Patente"))" style="width:100%; padding:8px; margin-bottom:8px;"></select>
+    </div>
+    <div>
+        <label>Tipo de documento:</label><br/>
+        <select asp-for="TipoDocumento" style="width:100%; padding:8px; margin-bottom:8px;">
+            <option>Permiso de circulación</option>
+            <option>Seguro obligatorio</option>
+            <option>Revisión técnica</option>
+        </select>
+    </div>
+    <div>
+        <label>Fecha de emisión:</label><br/>
+        <input asp-for="FechaEmision" type="date" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <div>
+        <label>Fecha de vencimiento:</label><br/>
+        <input asp-for="FechaVencimiento" type="date" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <div>
+        <label>Archivo PDF (opcional):</label><br/>
+        <input asp-for="ArchivoPDF" style="width:100%; padding:8px; margin-bottom:8px;"/>
+    </div>
+    <br/>
+    <button type="submit" style="background:#1a56db; color:white; border:none; padding:8px 16px; border-radius:4px;">Guardar cambios</button>
+    <a href="/Documento/Index" style="margin-left:8px;">Cancelar</a>
+</form>

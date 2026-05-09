@@ -1,0 +1,112 @@
+@model IEnumerable<SIGEV.Models.Documento>
+
+<h2>Gestión de Documentos de Vehículos</h2>
+
+<a href="/Documento/Create" class="btn">➕ Asociar nuevo documento</a>
+
+<style>
+    .btn {
+        display: inline-block;
+        background: #1a56db;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+    }
+    .btn:hover {
+        background: #0e3f9e;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background: #f2f2f2;
+    }
+    .vencido {
+        background-color: #fee2e2;
+        color: #dc2626;
+        font-weight: bold;
+    }
+    .por-vencer {
+        background-color: #fed7aa;
+        color: #c2410c;
+    }
+    .vigente {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+</style>
+
+@if (!Model.Any())
+{
+    <p>No hay documentos registrados.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Vehículo</th>
+                <th>Tipo de Documento</th>
+                <th>Fecha Emisión</th>
+                <th>Fecha Vencimiento</th>
+                <th>Estado</th>
+                <th>Archivo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                // Calcular estado del documento
+                string estado = "";
+                string claseEstado = "";
+                if (d.FechaVencimiento < DateTime.Now)
+                {
+                    estado = "VENCIDO";
+                    claseEstado = "vencido";
+                }
+                else if (d.FechaVencimiento <= DateTime.Now.AddDays(7))
+                {
+                    estado = "Por vencer";
+                    claseEstado = "por-vencer";
+                }
+                else
+                {
+                    estado = "Vigente";
+                    claseEstado = "vigente";
+                }
+                
+                <tr>
+                    <td>@d.Vehiculo?.Patente (@d.Vehiculo?.Marca)</td>
+                    <td>@d.TipoDocumento</td>
+                    <td>@d.FechaEmision.ToString("dd/MM/yyyy")</td>
+                    <td>@d.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                    <td class="@claseEstado">@estado</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(d.ArchivoPDF))
+                        {
+                            <a href="@d.ArchivoPDF" target="_blank">Ver PDF</a>
+                        }
+                        else
+                        {
+                            <span>Sin archivo</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="/Documento/Edit/@d.IdDocumento">✏️ Editar</a> |
+                        <a href="/Documento/Delete/@d.IdDocumento" onclick="return confirm('¿Eliminar este documento?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
