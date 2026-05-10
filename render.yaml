@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: sigev
+    runtime: image
+    repo: https://github.com/katurraa-cmyk/SIGEV
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+    dockerfilePath: ./Dockerfile
