@@ -105,7 +105,7 @@ namespace SIGEV.Controllers
             return View(mantenimiento);
         }
         
-        // ✅ Editar mantenimiento - POST
+        //  Editar mantenimiento - POST
         [HttpPost]
         public IActionResult Edit(Mantenimiento mantenimiento)
         {
